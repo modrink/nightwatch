@@ -33,16 +33,8 @@ jobs:
         shell: bash
         id: get-version
         run: |
-          IFS="."
-          full_version=$(cat version.txt)
-          if [[ $full_version =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            major=${BASH_REMATCH[1]}
-            minor=${BASH_REMATCH[2]}
-          fi
-
-          echo "major_version=${major}" >> $GITHUB_OUTPUT
-          echo "minor_version=${major}.${minor}" >> $GITHUB_OUTPUT
-          echo "full_version=${full_version}" >> $GITHUB_OUTPUT
+          read -r version < version.txt
+          echo "full_version=${version}-php8.4.29" >> "$GITHUB_OUTPUT"
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -56,6 +48,3 @@ jobs:
             linux/amd64
           tags: |
             ghcr.io/${{ github.repository_owner }}/nightwatch-agent:v${{ steps.get-version.outputs.full_version }}
-            ghcr.io/${{ github.repository_owner }}/nightwatch-agent:v${{ steps.get-version.outputs.major_version }}
-            ghcr.io/${{ github.repository_owner }}/nightwatch-agent:v${{ steps.get-version.outputs.minor_version }}
-            ghcr.io/${{ github.repository_owner }}/nightwatch-agent:latest
