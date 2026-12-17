@@ -292,8 +292,8 @@ jobs:
 
       - name: Execute tests
         env:
-          NIGHTWATCH_TOKEN: ${{ secrets.NIGHTWATCH_TOKEN }}
-          NIGHTWATCH_BASE_URL: ${{ secrets.NIGHTWATCH_BASE_URL }}
+          NIGHTWATCH_TOKEN: ${{ secrets.NIGHTWATCH_TOKEN || 'fakepkxoLBIOgPE0PZWadR0Ge1zHBh31ATOzXN9bBboZ' }}
+          NIGHTWATCH_BASE_URL: ${{ secrets.NIGHTWATCH_BASE_URL || 'https://nightwatch.invalid' }}
         run: vendor/bin/phpunit --order-by=random --coverage-text
 
   agent_tests:
@@ -343,8 +343,8 @@ jobs:
 
       - name: Execute tests
         env:
-          NIGHTWATCH_TOKEN: ${{ secrets.NIGHTWATCH_TOKEN }}
-          NIGHTWATCH_BASE_URL: ${{ secrets.NIGHTWATCH_BASE_URL }}
+          NIGHTWATCH_TOKEN: ${{ secrets.NIGHTWATCH_TOKEN || 'fakepkxoLBIOgPE0PZWadR0Ge1zHBh31ATOzXN9bBboZ' }}
+          NIGHTWATCH_BASE_URL: ${{ secrets.NIGHTWATCH_BASE_URL || 'https://nightwatch.invalid' }}
         run: vendor/bin/phpunit --order-by=random --coverage-text --show-uncovered-for-coverage-text
 
       - name: Build and test container
